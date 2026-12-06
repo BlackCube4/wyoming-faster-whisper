@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add `--strip-fillers`, which removes hesitation sounds such as "Uh," or
+  "Ähm," from the start of the transcript. Parakeet sometimes writes them, and
+  they made Home Assistant's sentence matching fail
+
 - `--stt-library auto` now sends French to Parakeet TDT v3 (`sherpa`) instead of
   Whisper `tiny-int8`/`base-int8`, and with `--sherpa-streaming` to its Kroko
   streaming model. French had stayed with Whisper because the recordings used

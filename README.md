@@ -356,6 +356,16 @@ language set or auto-detected, while the 0.6B model settled its near-ties
 differently from one of those setups to the next. On a CPU in some of them, it
 misheard a Korean command that it gets right on a GPU.
 
+## Hesitation Sounds
+
+Parakeet sometimes writes the hesitation before a command: "Uh, turn on the
+kitchen light", "Äh, mach das Licht an". A single "Uh," in front is enough for
+Home Assistant's sentence matching to fail. `--strip-fillers` removes such
+sounds (uh, uhm, äh, ähm, öh, ehm, ah, oh, hm, mh) from the start of the
+transcript and capitalizes the first remaining word. For English it also
+removes "um", "er" and "erm"; not for other languages, where they can be words
+("Um sieben Uhr"). A transcript that is nothing but filler is left alone.
+
 ## Docker Image
 
 ``` sh

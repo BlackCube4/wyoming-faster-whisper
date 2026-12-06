@@ -554,3 +554,37 @@ def test_explicit_language_is_kept() -> None:
 
 def test_missing_language_falls_back_to_the_preferred_language() -> None:
     assert _language_after(None, preferred="de") == "de"
+
+
+# --- hesitation sounds -----------------------------------------------------
+
+
+class HesitatingTranscriber(FakeTranscriber):
+    """Answers the way Parakeet sometimes does, with a filler in front."""
+
+    def transcribe(self, *args, **kwargs) -> str:
+        super().transcribe(*args, **kwargs)
+        return "Uh, turn on the kitchen light"
+
+
+async def test_fillers_are_kept_by_default():
+    handler = _handler(HesitatingTranscriber())
+
+    await _utterance(handler)
+
+    assert handler.transcript == "Uh, turn on the kitchen light"
+
+
+async def test_strip_fillers_removes_them():
+    handler = Handler(
+        Info(),
+        FakeLoader(HesitatingTranscriber()),
+        None,
+        None,
+        None,
+        strip_fillers=True,
+    )
+
+    await _utterance(handler)
+
+    assert handler.transcript == "Turn on the kitchen light"

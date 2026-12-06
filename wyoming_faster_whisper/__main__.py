@@ -148,6 +148,12 @@ def get_parser() -> argparse.ArgumentParser:
         "VAD-detected silence (default: wait for audio-stop)",
     )
     parser.add_argument(
+        "--strip-fillers",
+        action="store_true",
+        help="Remove hesitation sounds such as 'Uh,' or 'Ähm,' from the start of "
+        "the transcript",
+    )
+    parser.add_argument(
         "--vad-clip",
         nargs="*",
         metavar="STT_LIBRARY",
@@ -383,6 +389,7 @@ async def main() -> None:
             loader,
             names,
             vad_endpointing=args.vad_endpointing,
+            strip_fillers=args.strip_fillers,
         )
     )
 
