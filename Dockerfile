@@ -12,6 +12,7 @@ RUN \
         python3 \
         python3-pip \
         python3-venv \
+        hunspell-de-de \
     \
     && python3 -m venv .venv \
     && .venv/bin/pip3 install --no-cache-dir -U \
@@ -23,7 +24,7 @@ RUN \
     \
     && .venv/bin/pip3 install --no-cache-dir \
         --extra-index-url https://www.piwheels.org/simple \
-        -e '.[zeroconf,transformers,sherpa,onnx-asr,qwen3-asr,funasr,hass]' \
+        -e '.[zeroconf,transformers,sherpa,onnx-asr,qwen3-asr,funasr,hass,eszett]' \
     \
     && rm -rf /var/lib/apt/lists/*
 

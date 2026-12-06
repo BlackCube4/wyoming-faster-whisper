@@ -16,6 +16,7 @@ from wyoming.server import AsyncEventHandler
 
 from .const import AUTO_LANGUAGE, StreamingSession, Transcriber
 from .endpointing import SileroEndpointDetector
+from .eszett import EszettRestorer, writes_eszett
 from .models import ModelLoader
 from .vad import clip_wav_to_speech
 
@@ -37,6 +38,7 @@ class DispatchEventHandler(AsyncEventHandler):
         names: Optional["HassNameCache"],
         *args,
         vad_endpointing: Optional[float] = None,
+        eszett: Optional[EszettRestorer] = None,
         **kwargs,
     ) -> None:
         super().__init__(*args, **kwargs)
@@ -48,6 +50,7 @@ class DispatchEventHandler(AsyncEventHandler):
         self._loader = loader
         self._names = names
         self._vad_endpointing = vad_endpointing
+        self._eszett = eszett
         self._endpoint_detector: Optional[SileroEndpointDetector] = None
         self._finished = False
         self._transcriber: Optional[Transcriber] = None
@@ -227,6 +230,9 @@ class DispatchEventHandler(AsyncEventHandler):
                 beam_size=self._loader.beam_size,
                 initial_prompt=await self._initial_prompt(),
             )
+
+        if (self._eszett is not None) and writes_eszett(self._language):
+            text = self._eszett.restore(text, await self._initial_prompt(wait=False))
 
         end_time = time.monotonic()
         _LOGGER.info(text)

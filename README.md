@@ -356,6 +356,26 @@ language set or auto-detected, while the 0.6B model settled its near-ties
 differently from one of those setups to the next. On a CPU in some of them, it
 misheard a Korean command that it gets right on a GPU.
 
+## Restoring ß in German
+
+Some models write every German "ß" as "ss": the German fine-tunes of Parakeet
+answer "Schliesse alle Rollos" and "Weisses Licht". That is how Swiss German
+spells it, but Home Assistant does not treat the two as the same, so a sentence
+or sentence trigger written with "ß" does not match. `--restore-eszett` puts "ß"
+back where only the "ß" spelling is a word: "Schließe", "weißes",
+"Außentemperatur", "Fußbodenheizung". A word that is right with "ss" ("dass",
+"Wasser") stays as it is, and so does one that is a word both ways ("Masse" and
+"Maße"), since there is no telling which was said.
+
+What counts as a word comes from the prompt (`--initial-prompt` and the names
+from `--hass-token`), so a name like "Großes Bad" is restored even if no
+dictionary has it, and from a German Hunspell dictionary, which also knows
+inflections and compounds. It applies when the language is German, except
+`de-CH` and `de-LI`. The dictionary needs the `eszett` extra (spylls) and a
+`de_DE` or `de_AT` dictionary in `/usr/share/hunspell` (`hunspell-de-de` on
+Debian); the Docker images include both. Without them, only the words of the
+prompt are restored.
+
 ## Docker Image
 
 ``` sh

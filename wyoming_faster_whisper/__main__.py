@@ -17,6 +17,7 @@ from .cpu import default_cpu_threads
 from .dispatch_handler import DispatchEventHandler
 from .env_args import ENV_PREFIX
 from .env_args import parse_args as parse_args_with_env
+from .eszett import EszettRestorer
 from .models import ModelLoader, is_distil_whisper
 from .vocabulary import DEFAULT_PROMPT_MAX_TOKENS
 
@@ -146,6 +147,13 @@ def get_parser() -> argparse.ArgumentParser:
         type=positive_float,
         help="End a command and send its transcript after this many seconds of "
         "VAD-detected silence (default: wait for audio-stop)",
+    )
+    parser.add_argument(
+        "--restore-eszett",
+        action="store_true",
+        help="German: write 'ß' where the model wrote 'ss' and only the 'ß' "
+        "spelling is a word, e.g. 'weisses' as 'weißes' (uses the prompt and a "
+        "Hunspell de_DE dictionary with spylls)",
     )
     parser.add_argument(
         "--vad-clip",
@@ -383,6 +391,7 @@ async def main() -> None:
             loader,
             names,
             vad_endpointing=args.vad_endpointing,
+            eszett=EszettRestorer() if args.restore_eszett else None,
         )
     )
 

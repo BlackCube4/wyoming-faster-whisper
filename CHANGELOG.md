@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Add `--restore-eszett`, which writes "ß" in German transcripts where the
+  model wrote "ss" and only the "ß" spelling is a word ("Schliesse" becomes
+  "Schließe"). The German fine-tunes of Parakeet write every "ß" as "ss", and
+  Home Assistant does not match that against sentences written with "ß". Words
+  come from the prompt and a Hunspell dictionary (new `eszett` extra, spylls;
+  the Docker images install `hunspell-de-de`)
+
 - `--stt-library auto` now sends French to Parakeet TDT v3 (`sherpa`) instead of
   Whisper `tiny-int8`/`base-int8`, and with `--sherpa-streaming` to its Kroko
   streaming model. French had stayed with Whisper because the recordings used
