@@ -115,6 +115,9 @@ qwen3_asr_gpu = [
     "onnxruntime-gpu>=1.19,<1.27",
     "tokenizers>=0.20",
 ]
+numbers = [
+    "text2num>=2.5,<4",
+]
 hass = [
     "aiohttp>=3.8,<4",
 ]

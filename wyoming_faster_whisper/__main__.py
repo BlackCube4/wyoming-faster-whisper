@@ -148,6 +148,13 @@ def get_parser() -> argparse.ArgumentParser:
         "VAD-detected silence (default: wait for audio-stop)",
     )
     parser.add_argument(
+        "--numbers-to-digits",
+        action="store_true",
+        help="Write number words in the transcript as digits, e.g. "
+        "'sechsundzwanzig Grad' as '26 Grad' (needs text2num; de, en, es, fr, "
+        "it, nl, pt)",
+    )
+    parser.add_argument(
         "--vad-clip",
         nargs="*",
         metavar="STT_LIBRARY",
@@ -383,6 +390,7 @@ async def main() -> None:
             loader,
             names,
             vad_endpointing=args.vad_endpointing,
+            numbers_as_digits=args.numbers_to_digits,
         )
     )
 

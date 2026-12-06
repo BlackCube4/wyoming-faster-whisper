@@ -356,6 +356,22 @@ language set or auto-detected, while the 0.6B model settled its near-ties
 differently from one of those setups to the next. On a CPU in some of them, it
 misheard a Korean command that it gets right on a GPU.
 
+## Numbers as Digits
+
+Whisper writes numbers as digits ("set the volume to 15 percent"), but Parakeet
+and some other models spell them out ("Stelle die Heizung auf sechsundzwanzig
+Grad"). Home Assistant's built-in intents understand both, but custom sentences
+and sentence triggers that expect digits do not match the spelled-out form, so
+switching backends can break them. `--numbers-to-digits` writes the numbers as
+digits with [text2num](https://github.com/allo-media/text2num): "auf 26 Grad",
+"21,5 Grad", "um 7 Uhr 30". Articles ("ein Licht", "a light") and ordinals stay
+words.
+
+It covers German, English, Spanish, French, Italian, Dutch, and Portuguese, and
+leaves other languages unchanged. It needs the `numbers` extra
+(`pip install 'wyoming-faster-whisper[numbers]'`), which the Docker images
+include.
+
 ## Docker Image
 
 ``` sh

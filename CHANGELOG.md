@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Add `--numbers-to-digits`, which writes number words in the transcript as
+  digits ("auf sechsundzwanzig Grad" becomes "auf 26 Grad") for German,
+  English, Spanish, French, Italian, Dutch, and Portuguese. Parakeet spells
+  numbers out where Whisper writes digits, which broke custom sentences that
+  expect digits. Needs the new `numbers` extra (text2num), included in the
+  Docker images
+
 - `--stt-library auto` now sends French to Parakeet TDT v3 (`sherpa`) instead of
   Whisper `tiny-int8`/`base-int8`, and with `--sherpa-streaming` to its Kroko
   streaming model. French had stayed with Whisper because the recordings used

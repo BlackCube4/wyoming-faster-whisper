@@ -554,3 +554,38 @@ def test_explicit_language_is_kept() -> None:
 
 def test_missing_language_falls_back_to_the_preferred_language() -> None:
     assert _language_after(None, preferred="de") == "de"
+
+
+# --- numbers as digits -----------------------------------------------------
+
+
+class SpelledNumberTranscriber(FakeTranscriber):
+    """Answers the way Parakeet does, with the number spelled out."""
+
+    def transcribe(self, *args, **kwargs) -> str:
+        super().transcribe(*args, **kwargs)
+        return "set the volume to fifteen percent"
+
+
+async def test_numbers_stay_words_by_default():
+    handler = _handler(SpelledNumberTranscriber())
+
+    await _utterance(handler)
+
+    assert handler.transcript == "set the volume to fifteen percent"
+
+
+async def test_numbers_to_digits_rewrites_the_transcript():
+    pytest.importorskip("text_to_num")
+    handler = Handler(
+        Info(),
+        FakeLoader(SpelledNumberTranscriber()),
+        None,
+        None,
+        None,
+        numbers_as_digits=True,
+    )
+
+    await _utterance(handler)
+
+    assert handler.transcript == "set the volume to 15 percent"
